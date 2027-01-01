@@ -65,24 +65,50 @@
       node.append(num);
     }
   }
+  function showSymbol(art,symbol){
+    // The painted objects in the 5 × 5 sheet have slightly irregular spacing.
+    const x=[142,383,625,866,1111][symbol.index%5];
+    const y=[153,397,638,875,1116][Math.floor(symbol.index/5)];
+    const position=px=>100*(px-108)/(1254-216)+'%';
+    art.className='emblemArt';
+    art.style.backgroundPosition=position(x)+' '+position(y);
+    art.setAttribute('role','img');
+    art.setAttribute('aria-label',symbol.alt);
+  }
+  function renderPond(hasPicture){
+    const pond=$('pond'), symbol=window.calendarSymbol(page), emblem=$('emblem');
+    const phrase=window.calendarWisdom(page);
+    $('wisdom').hidden=!phrase;
+    set('wisdom',phrase||'');
+    // The outer picture changes sides, leaving the middle for the fish.
+    const direction=page%2 ? 1 : -1;
+    pond.style.setProperty('--direction',direction);
+    pond.style.setProperty('--drift',page%3-1);
+    emblem.hidden=!symbol;
+    emblem.replaceChildren();
+    emblem.removeAttribute('aria-label');
+    if(!symbol)return;
+    const positions=[[-.34,-.24],[.35,.22],[-.39,.1],[.25,-.33],[.39,-.1],[-.26,.32]];
+    const [x,y]=hasPicture ? [-.34*direction,-.24*direction] : positions[symbol.index%positions.length];
+    emblem.style.setProperty('--x',x);
+    emblem.style.setProperty('--y',y);
+    emblem.setAttribute('aria-label','Увеличить символ. '+symbol.alt);
+    const art=document.createElement('span');
+    showSymbol(art,symbol);
+    emblem.append(art);
+  }
   function renderEntry(){
     const entry=window.calendarEntry(page), button=$('treasure');
+    renderPond(!!entry);
     button.replaceChildren();
     button.hidden=!entry;
     button.removeAttribute('aria-label');
     if(!entry)return;
-    if(entry.image){
-      const img=document.createElement('img');
-      img.setAttribute('src',entry.image);
-      img.setAttribute('alt',entry.alt);
-      button.setAttribute('aria-label','Увеличить изображение. '+entry.alt);
-      button.append(img);
-    }else{
-      const excerpt=document.createElement('span');
-      excerpt.className='excerpt';
-      excerpt.textContent=entry.text;
-      button.append(excerpt);
-    }
+    const img=document.createElement('img');
+    img.setAttribute('src',entry.image);
+    img.setAttribute('alt',entry.alt);
+    button.setAttribute('aria-label','Увеличить изображение. '+entry.alt);
+    button.append(img);
   }
   function render() {
     const date=new Date(first+(page-1)*span);
@@ -169,17 +195,18 @@
       '<p>'+fun.meaning+'</p>'+
       '<p class="explain">В китайском альманахе двенадцать типов дня. Они сменяют друг друга по кругу. В начале нового солнечного месяца предыдущий тип повторяется. Занятия на странице подобраны по смыслу этого цикла.</p>');
   };
+  $('emblem').onclick=()=>{
+    const symbol=window.calendarSymbol(page);
+    if(!symbol)return;
+    popup('Просмотр символа','<div class="artZoom"><span id="largeEmblem"></span></div>');
+    showSymbol($('largeEmblem'),symbol);
+  };
   $('treasure').onclick=()=>{
     const entry=window.calendarEntry(page);
     if(!entry)return;
-    if(entry.image){
-      popup('Просмотр изображения','<div class="artZoom"><img id="big" alt=""></div>');
-      $('big').setAttribute('alt',entry.alt);
-      $('big').setAttribute('src',entry.image);
-    }else{
-      popup('Текст','<p id="expandedText"></p>');
-      set('expandedText',entry.text);
-    }
+    popup('Просмотр изображения','<div class="artZoom"><img id="big" alt=""></div>');
+    $('big').setAttribute('alt',entry.alt);
+    $('big').setAttribute('src',entry.image);
   };
   $('lunar').onclick=()=>{
     popup('Фаза Луны','<p class="tag">'+format(m,d)+' · '+city.name+'</p><p class="large">'+phases[Math.round(sun.phase*8)%8]+'</p><p>В полдень освещено около '+Math.round(50*(1-Math.cos(sun.phase*2*Math.PI)))+'% диска.</p>');
@@ -206,16 +233,19 @@
       go(dayOfYear(newMonth,Math.min(d,datesIn(newMonth))));
     }
   });
-  $('page').addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
-  $('page').addEventListener('touchcancel',()=>{startTouch=null},{passive:true});
-  $('page').addEventListener('touchend',e=>{
-    if(!startTouch||e.touches.length)return;
-    const dx=e.changedTouches[0].clientX-startTouch.clientX,dy=e.changedTouches[0].clientY-startTouch.clientY;
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.cancelable)e.preventDefault();go(page+(dx<0?1:-1))}
-    startTouch=null;
-  },{passive:false});
+  for(const screen of [$('page'),$('pond')]){
+    screen.addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+    screen.addEventListener('touchcancel',()=>{startTouch=null},{passive:true});
+    screen.addEventListener('touchend',e=>{
+      if(!startTouch||e.touches.length)return;
+      const dx=e.changedTouches[0].clientX-startTouch.clientX,dy=e.changedTouches[0].clientY-startTouch.clientY;
+      if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.cancelable)e.preventDefault();go(page+(dx<0?1:-1))}
+      startTouch=null;
+    },{passive:false});
+  }
   window.addEventListener('hashchange',()=>go(hashDate()??now()??1,!hashDate()));
   function refresh(){if(follows&&!dialog.open&&page!==(now()??1))go(now()??1,true)}
   document.addEventListener('visibilitychange',refresh);setInterval(refresh,30000);
   render();
+  if(location.search==='?view=pond') $('pond').scrollIntoView();
 })();

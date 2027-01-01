@@ -11,13 +11,13 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="jetbrains-mono.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="sky.js"></script>
 <script defer src="art.js"></script>
 <script defer src="almanac.js?v=4"></script>
 <script defer src="palette.js"></script>
-<script defer src="entries.js?v=4"></script>
-<script defer src="calendar.js?v=5"></script>
+<script defer src="entries.js?v=6"></script>
+<script defer src="calendar.js?v=6"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -120,9 +120,11 @@
       <button class="winds" id="winds" title="Направления дня"><span>Радость<b></b></span><span>Счастье<b></b></span><span>Богатство<b></b></span></button>
     </div>
   </article>
-  <div class="pond">
+  <div class="pond" id="pond">
     <img src="fish.jpg" alt="Разноцветные рыбы плывут по кругу" width="640" height="640" decoding="async">
+    <button class="emblem" id="emblem" type="button" aria-haspopup="dialog" hidden></button>
     <button class="treasure" id="treasure" type="button" aria-haspopup="dialog" hidden></button>
+    <p class="wisdom" id="wisdom" hidden></p>
   </div>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">

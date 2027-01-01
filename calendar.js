@@ -243,9 +243,15 @@
       startTouch=null;
     },{passive:false});
   }
-  window.addEventListener('hashchange',()=>go(hashDate()??now()??1,!hashDate()));
+  // Open a date on the calendar page, including reloads and old links.
+  function showCalendarPage(){document.documentElement.scrollTop=0}
+  window.addEventListener('pageshow',showCalendarPage);
+  window.addEventListener('hashchange',()=>{
+    go(hashDate()??now()??1,!hashDate());
+    showCalendarPage();
+  });
   function refresh(){if(follows&&!dialog.open&&page!==(now()??1))go(now()??1,true)}
   document.addEventListener('visibilitychange',refresh);setInterval(refresh,30000);
   render();
-  if(location.search==='?view=pond') $('pond').scrollIntoView();
+  showCalendarPage();
 })();

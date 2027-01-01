@@ -1,0 +1,12 @@
+{
+  "name": "Китайский календарь · 2027",
+  "short_name": "Календарь",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{"src": "mark.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

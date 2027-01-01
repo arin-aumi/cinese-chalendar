@@ -11,13 +11,13 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="jetbrains-mono.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="sky.js"></script>
 <script defer src="art.js"></script>
 <script defer src="almanac.js?v=4"></script>
 <script defer src="palette.js"></script>
 <script defer src="entries.js?v=4"></script>
-<script defer src="calendar.js?v=4"></script>
+<script defer src="calendar.js?v=5"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -112,7 +112,6 @@
           </span>
           <span class="progress"><span id="counter"></span><span id="percent"></span></span>
         </button>
-      <button class="treasure" id="treasure" type="button" aria-haspopup="dialog" hidden></button>
       <div class="mini" role="group" id="mini" aria-label="Календарь на месяц"></div>
       <button id="cycleInfo" class="cycleInfo" aria-haspopup="dialog" title="О характере дня">
         <span class="fact"><span class="caption">Характер дня</span><span id="officer"></span></span>
@@ -123,6 +122,7 @@
   </article>
   <div class="pond">
     <img src="fish.jpg" alt="Разноцветные рыбы плывут по кругу" width="640" height="640" decoding="async">
+    <button class="treasure" id="treasure" type="button" aria-haspopup="dialog" hidden></button>
   </div>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">

@@ -69,7 +69,6 @@
     const entry=window.calendarEntry(page), button=$('treasure');
     button.replaceChildren();
     button.hidden=!entry;
-    $('page').classList.toggle('no-entry',!entry);
     button.removeAttribute('aria-label');
     if(!entry)return;
     if(entry.image){

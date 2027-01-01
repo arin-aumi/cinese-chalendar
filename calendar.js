@@ -27,7 +27,7 @@
     return m>=0&&m<12&&d>0&&d<=datesIn(m)?dayOfYear(m,d):null;
   }
   const prev=document.querySelector('.prev'),next=document.querySelector('.next');
-  let page=hashDate()??now()??1, m, d, dow, event, sun, fun;
+  let page=hashDate()??now()??1, m, d, dow, sun, fun;
   let follows=!hashDate(),startTouch;
   const dialog=$('panel');
   function set(id,str){$(id).textContent=str}
@@ -77,7 +77,7 @@
     document.documentElement.style.setProperty('--red',ink);
     document.documentElement.style.setProperty('--blue',rule);
     m=date.getUTCMonth();d=date.getUTCDate();dow=date.getUTCDay();
-    event=orthodox(2027,m+1,d);sun=sky(2027,m+1,d,city.id);fun=almanac(page);
+    sun=sky(2027,m+1,d,city.id);fun=almanac(page);
     $('page').classList.toggle('sunday',dow===0);
     $('page').classList.toggle('double',d>=10);
     set('fullDate',week[dow]+', '+format(m,d));
@@ -89,14 +89,16 @@
     set('week',String(1+Math.floor((page+3)/7)));
     set('day',week[dow]);
     $('day').classList.toggle('long',week[dow].length>10);
-    set('saint',event.short);
-    $('feast').classList.toggle('long',event.short.length>22||event.short.split(' ').some(w=>w.length>=13));
-    $('feast').setAttribute('aria-label','Православный календарь. '+event.full);
-    $('feast').title=event.full;
+    $('lunarDate').innerHTML=fun.lunarDate.replace(' · ','<span class="separator"> · </span>');
+    set('officer',fun.officer);
+    set('term',fun.solarTerm);
+    $('cycle').setAttribute('aria-label','Китайский лунный календарь. '+fun.lunarDate);
+    $('cycleInfo').setAttribute('aria-label','Характер дня. '+fun.officer+'. Сезон. '+fun.solarTerm);
     $('choose').setAttribute('aria-label',format(m,d)+'. Выбрать дату');
     $('lunar').title='Фаза Луны. '+phases[Math.round(sun.phase*8)%8];
     $('lunar').setAttribute('aria-label',$('lunar').title);
     $('treasure').setAttribute('aria-label','Символ дня. '+fun.symbolName);
+    $('numberBox').setAttribute('viewBox',d<10?'211 86 218 242':'124 86 392 242');
     draw(m+1,d,dow,sun.phase);
     set('town',city.name);$('location').setAttribute('aria-label',city.name+'. Выбрать город');
     set('up',sun.sunrise);set('down',sun.sunset);
@@ -108,7 +110,6 @@
     });
     icon($('symbol'));
     $('winds').querySelectorAll('b').forEach((e,i)=>e.textContent=fun.directions[i]);
-    set('quote',fun.quote);$('quote').classList.toggle('long',fun.quote.length>46);
     monthGrid($('mini'),m,true);
     set('today',now()===null?'1 января':'Сегодня');
     $('today').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dateicon"/></svg>');
@@ -147,7 +148,15 @@
   $('choose').onclick=$('dateBottom').onclick=pick;
   $('today').onclick=()=>go(now()??1,true);
   $('location').onclick=changeCity;
-  $('feast').onclick=()=>popup('Православный календарь','<p class="tag">'+format(m,d)+'</p><p class="large">'+event.full+'</p>');
+  $('cycle').onclick=$('cycleInfo').onclick=()=>{
+    popup('Китайский календарь',
+      '<p class="tag">'+format(m,d)+'</p>'+
+      '<p><b>Лунная дата</b><br>'+fun.lunarDate+'</p>'+
+      '<p><b>Солнечный сезон</b><br>'+fun.solarTerm+'</p>'+
+      '<p class="large">'+fun.officer+' · '+fun.reading+'</p>'+
+      '<p>'+fun.meaning+'</p>'+
+      '<p class="explain">В китайском альманахе двенадцать типов дня. Они сменяют друг друга по кругу. В начале нового солнечного месяца предыдущий тип повторяется. Занятия на странице подобраны по смыслу этого цикла.</p>');
+  };
   $('treasure').onclick=()=>{
     popup('Символ дня','<div class="center"><span class="symbol" id="big"></span><p class="large">'+fun.symbolName+'</p><p class="tag">'+format(m,d)+'</p></div>');
     icon($('big'));
@@ -161,7 +170,7 @@
     popup('Восход и закат','<p class="tag">'+format(m,d)+' · '+city.name+'</p><p class="large">'+sun.sunrise+' — '+sun.sunset+'</p><p>Световой день длится '+Math.floor(delta/60)+' ч '+delta%60+' мин. Время местное.</p><button class="action" id="another">Сменить город</button>');
     $('another').onclick=changeCity;
   };
-  $('winds').onclick=()=>popup('Направления дня','<p class="tag">'+format(m,d)+'</p>'+['Радость','Счастье','Богатство'].map((x,i)=>'<p><b>'+x+'</b> — '+corners[fun.directions[i]]+'</p>').join('')+'<p>Направления следуют десятидневному циклу китайского календаря. Подсказки о делах на день подобраны в шутку.</p>');
+  $('winds').onclick=()=>popup('Направления дня','<p class="tag">'+format(m,d)+'</p>'+['Радость','Счастье','Богатство'].map((x,i)=>'<p><b>'+x+'</b> — '+corners[fun.directions[i]]+'</p>').join('')+'<p>Направления следуют десятидневному циклу китайского календаря.</p>');
   prev.onclick=()=>go(page-1);
   next.onclick=()=>go(page+1);
   document.querySelector('.close').onclick=()=>dialog.close();

@@ -5,26 +5,25 @@
 <title>Китайский календарь на 2027 год</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Китайский календарь на 2027 год. У каждого из 365 дней свои цвета, символ и пожелание. Восход и закат для вашего города, фазы Луны и православные праздники.">
+<meta name="description" content="Китайский календарь на 2027 год. Лунные месяцы, солнечные сезоны, символы и традиционные занятия дня. Восход и закат для вашего города.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Календарь">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="mark.svg">
-<link rel="preload" as="font" type="font/woff2" href="golos-text.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="jetbrains-mono.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="sky.js"></script>
-<script defer src="orthodox.js"></script>
 <script defer src="art.js"></script>
-<script defer src="almanac.js"></script>
+<script defer src="almanac.js?v=2"></script>
 <script defer src="palette.js"></script>
-<script defer src="calendar.js"></script>
+<script defer src="calendar.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
   <defs>
     <path id="chevron" d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     <path id="dateicon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 14h2v2H8z"/>
-    <path id="corner" fill="none" stroke="currentColor" stroke-width="1.8" d="M22 71V51H42V32H22V43H32V55H22M32 43H164"/>
+
     <path id="scroll" d="M206 42L177 45V54Q162 63 147 64L162 79L144 98Q179 102 181 81L182 70L210 65Z" fill="var(--sheet)" stroke="var(--rule)" stroke-width="2" stroke-linejoin="round"/>
     <path id="fold" d="M177 67L181 83L187 76L210 70L194 61L194 42L177 46Z" fill="var(--rule)"/>
     <g id="leftRibbon">
@@ -32,10 +31,7 @@
       <path d="M175 75V47Q175 43 181 42L207 39V63L209 69Q189 70 175 75Z" fill="var(--sheet)" stroke="var(--rule)" stroke-width="2"/>
 
     </g>
-    <g id="flourish" fill="none" stroke="var(--rule)" stroke-width="1.8">
-      <path d="M22 361V377Q22 391 34 391Q45 391 45 380Q45 371 38 371Q32 371 32 377Q32 382 37 382H48Q55 382 55 374Q55 361 65 361H285"/>
-      <path d="M22 405Q22 396 33 396Q50 396 50 379"/>
-    </g>
+
     <path id="cloudCap" fill="var(--rule)" stroke="var(--sheet)" stroke-width="2" d="M301 368C300 352 281 347 274 355C259 347 246 360 249 372C228 378 228 404 249 410C246 423 261 434 274 427C286 436 300 425 301 415"/>
     <path id="curl" d="M279 353C307 350 299 381 285 378C269 375 279 357 286 366M278 429C307 432 299 401 285 404C269 407 279 425 286 416" fill="none" stroke="var(--sheet)" stroke-width="1.8" stroke-linecap="round"/>
     <g id="sun" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -44,43 +40,59 @@
     </g>
   </defs>
 </svg>
-<header class="top">
-  <h1><svg class="seal" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="4"/><path d="M9 9h11v30H9zM9 24h11M39 9H26v22q0 6-3 9M29 18h10v20h-5M34 13q0 20-5 26"/></g></svg><span>Китайский<br>календарь</span></h1>
-  <nav aria-label="Настройки календаря">
-    <button id="location" aria-label="Выбрать город"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="town"></span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
-    <button id="today"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dateicon"/></svg>Сегодня</button>
-  </nav>
-</header>
+
 <main>
-  <div class="stage">
-    <article class="page" id="page" aria-label="Страница календаря">
-      <h2 class="hidden" id="fullDate" aria-live="polite" aria-atomic="true"></h2>
-      <svg class="design" viewBox="0 0 640 720" aria-hidden="true">
-        <rect x="2.5" y="2.5" width="635" height="715" stroke="currentColor" stroke-width="3.5" fill="none"/>
-        <rect x="9" y="9" width="622" height="702" stroke="currentColor" stroke-width="1.2" fill="none"/>
-        <use href="#corner"/><use href="#corner" transform="translate(640 0) scale(-1 1)"/>
-        <path d="M22 66V362M618 66V362" stroke="currentColor" stroke-width="1.8"/>
-        <text x="102" y="37" font-size="29" font-weight="850" text-anchor="middle" stroke-width="1.1" stroke="currentColor" fill="none" textLength="103" lengthAdjust="spacingAndGlyphs">2027</text>
-        <g id="cnMonth" fill="var(--ink)"></g>
-        <g transform="translate(0 -2) scale(1 .95)">
+  <article class="page" id="page" aria-label="Страница календаря">
+    <h2 class="hidden" id="fullDate" aria-live="polite" aria-atomic="true"></h2>
+    <header class="top">
+      <h1><svg class="seal" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="4"/><path d="M9 9h11v30H9zM9 24h11M39 9H26v22q0 6-3 9M29 18h10v20h-5M34 13q0 20-5 26"/></g></svg><span>Китайский<br>календарь</span></h1>
+      <button class="monthControl" id="choose" aria-haspopup="dialog" aria-label="Выбрать дату" title="Выбрать дату">
+        <span class="year">2027</span>
+        <svg class="ribbon" viewBox="138 12 364 93" aria-hidden="true">
+          <g transform="translate(0 -2) scale(1 .95)">
           <use href="#leftRibbon"/><use href="#leftRibbon" transform="translate(640 0) scale(-1 1)"/>
           <path d="M194 74V32Q194 29 198 29Q320 15 442 29Q446 29 446 32V74Q320 60 194 74Z" fill="var(--sheet)" stroke="currentColor" stroke-width="2.2"/>
           <path id="curve" d="M201 61Q320 48 439 61" fill="none"/>
           <text font-size="28" font-weight="720" letter-spacing="2.2" text-anchor="middle" fill="var(--ink)"><textPath startOffset="50%" href="#curve" id="month"></textPath></text>
         </g>
-        <g class="dateArt" id="digits" fill="var(--ink)" fill-rule="evenodd"></g>
-        <g fill="var(--ink)" text-anchor="middle" font-weight="560" font-size="42"><text id="week" x="63" y="108"></text></g>
-        <g fill="currentColor" text-anchor="middle" font-size="24" font-weight="500">
-          <text transform="translate(69 226) rotate(-90)" textLength="211" lengthAdjust="spacingAndGlyphs">неделя года:</text>
-          <text transform="translate(571 167) rotate(90)" textLength="197" lengthAdjust="spacingAndGlyphs">фаза луны:</text>
-        </g>
-        <g id="sign" transform="translate(580 304)" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></g>
-        <g class="wideOnly">
-        <use href="#flourish"/><use href="#flourish" transform="translate(640 0) scale(-1 1)"/>
-        <use href="#flourish" transform="translate(0 1058) scale(1 -1)"/><use href="#flourish" transform="translate(640 1058) scale(-1 -1)"/>
-        <path d="M22 404V655M618 404V655M284 697H356" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M27 411V404Q27 400 35 400Q60 400 60 375Q60 366 68 366H320V412H27Z" fill="var(--ink)"/>
-        <path d="M27 411V404Q27 400 35 400Q60 400 60 375Q60 366 68 366H320V412H27Z" fill="var(--rule)" transform="translate(640 0) scale(-1 1)"/>
+        </svg>
+        <svg class="hanMonth" viewBox="495 9 86 37" aria-hidden="true"><g id="cnMonth" fill="var(--ink)"></g></svg>
+      </button>
+      <nav aria-label="Настройки календаря">
+    <button id="location" aria-label="Выбрать город"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="town"></span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
+    <button id="today"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dateicon"/></svg>Сегодня</button>
+  </nav>
+    </header>
+    <section class="focus" aria-label="Число">
+      <div class="weekInfo"><b id="week"></b><span>неделя года</span></div>
+      <svg class="numeral" id="numberBox" viewBox="124 86 392 242" aria-hidden="true"><g class="dateArt" id="digits" fill="var(--ink)" fill-rule="evenodd"></g></svg>
+      <button id="lunar" class="skyControl" title="Фаза Луны" aria-haspopup="dialog">
+        <span>фаза луны</span>
+        <svg viewBox="556 280 48 48" aria-hidden="true"><g id="sign" transform="translate(580 304)" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+      </button>
+      <nav class="pager" aria-label="Листать календарь">
+      <button class="switch prev" aria-label="Предыдущий день" title="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
+      <button class="mobileDate" id="dateBottom" aria-haspopup="dialog"></button>
+      <button class="switch next" aria-label="Следующий день" title="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
+    </nav>
+    </section>
+    <section class="best activities">
+      <h3>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 3l4 5M6 17l1-8m0 2h35l-3 6M14 39V18h20v21M14 25h20M14 32h20M5 40h38"/></svg>
+        <span>Подходит</span>
+      </h3>
+      <div class="plans" id="yes"></div>
+    </section>
+    <section class="later activities">
+      <h3>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 6h24v9M10 14h25M12 14v6q0 3 4 3h21l2-5M9 32q-1 5-5 9M15 30v8q0 5 5 5h11q4 0 5-7M22 28l6 6M37 29q5 4 7 10"/></svg>
+        <span>Отложить</span>
+      </h3>
+      <div class="plans" id="no"></div>
+    </section>
+    <div class="band">
+      <div id="day" class="day"></div>
+      <svg class="medallion" viewBox="239 344 162 94" aria-hidden="true">
         <g id="weekMedallion">
         <ellipse cx="320" cy="391" rx="73" ry="46" fill="var(--ink)"/>
         <path d="M266 362H374V420H266Z" fill="var(--rule)"/>
@@ -88,37 +100,29 @@
         <use href="#cloudCap"/><use href="#cloudCap" transform="translate(640 0) scale(-1 1)"/>
         <use href="#curl"/><use href="#curl" transform="translate(640 0) scale(-1 1)"/>
         <g id="cnDay" fill="var(--sheet)"></g></g>
-        <path fill="currentColor" d="M27 660V655Q27 651 35 651Q60 651 60 682Q60 692 68 692H572Q580 692 580 682Q580 651 605 651Q613 651 613 655V660H27Z"/>
-        <path d="M27 653H613V660H27Z" fill="currentColor"/>
-        </g>
       </svg>
-      <button class="dateControl" id="choose" aria-label="Выбрать дату" title="Выбрать дату"></button>
-      <button id="lunar" class="skyControl" title="Фаза Луны"></button>
-      <div id="day" class="day"></div>
-      <svg class="smallWeek" viewBox="239 345 162 92" aria-hidden="true"><use href="#weekMedallion"/></svg>
-      <button class="feast" id="feast"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 1v22M1 9h14M4 4h8M3 14l10 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span id="saint"></span></button>
-      <div class="grid">
-        <div class="best"><h3>Сегодня<br> супер</h3><div class="plans" id="yes"></div></div>
-        <button class="treasure" id="treasure" title="Рассмотреть символ дня"><span class="caption">Символ дня</span><span class="exhibit"><span id="symbol" class="symbol"></span></span></button>
-        <div class="later"><h3>В другой<br> раз</h3><div class="plans" id="no"></div></div>
-        <button id="sunInfo" class="sunInfo">
+      <button id="cycle" aria-haspopup="dialog" title="Китайский лунный календарь"><span id="lunarDate"></span></button>
+    </div>
+    <div class="details">
+      <button id="sunInfo" class="sunInfo">
           <span class="sunset">
             <span><svg viewBox="0 0 60 46" aria-hidden="true"><use href="#sun"/></svg><span id="up"></span></span>
             <span><svg viewBox="0 0 60 46" class="set" aria-hidden="true"><use href="#sun"/></svg><span id="down"></span></span>
           </span>
           <span class="progress"><span id="counter"></span><span id="percent"></span></span>
         </button>
-        <div class="mini" role="group" id="mini" aria-label="Календарь на месяц"></div>
-        <button class="winds" id="winds" title="Направления дня"><span>Радость<b></b></span><span>Счастье<b></b></span><span>Богатство<b></b></span></button>
-      </div>
-      <p class="maxim" id="quote"></p>
-    </article>
-    <nav class="pager" aria-label="Листать календарь">
-      <button class="switch prev" aria-label="Предыдущий день" title="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
-      <button class="mobileDate" id="dateBottom" aria-haspopup="dialog"></button>
-      <button class="switch next" aria-label="Следующий день" title="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
-    </nav>
-  </div>
+      <button class="treasure" id="treasure" title="Рассмотреть символ дня">
+        <span class="caption">Символ дня</span>
+        <span class="exhibit"><span id="symbol" class="symbol"></span></span>
+      </button>
+      <div class="mini" role="group" id="mini" aria-label="Календарь на месяц"></div>
+      <button id="cycleInfo" class="cycleInfo" aria-haspopup="dialog" title="О характере дня">
+        <span class="fact"><span class="caption">Характер дня</span><span id="officer"></span></span>
+        <span class="fact"><span class="caption">Сезон</span><span id="term"></span></span>
+      </button>
+      <button class="winds" id="winds" title="Направления дня"><span>Радость<b></b></span><span>Счастье<b></b></span><span>Богатство<b></b></span></button>
+    </div>
+  </article>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">
   <div class="dialogInner">

@@ -1,11 +1,4 @@
 (() => {
-  const items = [
-    'Восьмиконечная звезда','Бюст Нефертити','Амфора','Золотая маска','Око Гора',
-    'Скарабей','Маска фараона','Сокол','Зеленая маска','Мраморный портрет',
-    'Перстень','Золотая монета','Кубок','Профиль фараона','Капитель',
-    'Синяя ваза','Статуэтка Будды','Анубис','Красная кошка','Раковина',
-    'Красная гемма','Золотая птица','Камея','Чаша с эмалью','Золотой крест'
-  ];
   // Civil days, UTC+8. Solar terms and lunar months from the Hong Kong Observatory, 2027.
   const lunarStarts = [-22,8,37,67,97,126,156,185,214,244,273,302,332,362];
   const terms = [
@@ -71,12 +64,10 @@
     }
     return a;
   }
-  const order=permute(items.map((_,i)=>i),2027);
   const winds=['СВ СЗ ЮЗ Ю ЮВ','С ЮЗ СЗ ЮВ СВ','СВ СВ ЮЗ ЮЗ С С В В Ю Ю'].map(s=>s.split(' '));
   window.almanac = day => {
     const stem=(day+5)%10;
     const directions=winds.map(row=>row[stem%row.length]);
-    const symbol=order[(day-1)%order.length];
     const monthIndex=lunarStarts.filter(n=>n<=day).length-1;
     const lunarDay=day-lunarStarts[monthIndex]+1;
     const lunarMonth=(monthIndex+10)%12+1;
@@ -91,7 +82,7 @@
     const turn=Math.floor((day+3)/12);
     const yes=permute(type.yes,(turn+1)*7391+stem*103).slice(0,3);
     const no=permute(type.no,(turn+1)*2153+stem*307).slice(0,3);
-    return {directions,yes,no,symbol,symbolName:items[symbol],lunarDay,lunarMonth,lunarDate,
+    return {directions,yes,no,lunarDay,lunarMonth,lunarDate,
             officerIndex,officer:type.name,reading:type.reading,meaning:type.meaning,solarTerm};
   };
 })();

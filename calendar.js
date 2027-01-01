@@ -14,7 +14,8 @@
   const mondayOffset=m=>(new Date(Date.UTC(2027,m,1)).getUTCDay()+6)%7;
   let saved;
   try { saved=localStorage.getItem('almanac.2027.city'); } catch {}
-  let city=cities.find(c=>c.id===saved)||cities[0];
+  const defaultCity=cities.find(c=>c.id==='moscow');
+  let city=cities.find(c=>c.id===saved)||defaultCity;
   function now() {
     const p=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'numeric',day:'numeric',timeZone:city.zone}).formatToParts(new Date());
     const parts=Object.fromEntries(p.map(x=>[x.type,+x.value]));
@@ -64,12 +65,25 @@
       node.append(num);
     }
   }
-  function icon(el){
-    const ix=fun.symbol;
-    const centerX=[141,383,625,866,1111][ix%5],centerY=[153,397,638,875,1116][Math.floor(ix/5)];
-    el.style.backgroundPosition=((centerX-1254/11.6)/(1254-1254/5.8)*100)+'% '+((centerY-1254/11.6)/(1254-1254/5.8)*100)+'%';
-    el.setAttribute('role','img');
-    el.setAttribute('aria-label',fun.symbolName);
+  function renderEntry(){
+    const entry=window.calendarEntry(page), button=$('treasure');
+    button.replaceChildren();
+    button.hidden=!entry;
+    $('page').classList.toggle('no-entry',!entry);
+    button.removeAttribute('aria-label');
+    if(!entry)return;
+    if(entry.image){
+      const img=document.createElement('img');
+      img.setAttribute('src',entry.image);
+      img.setAttribute('alt',entry.alt);
+      button.setAttribute('aria-label','Увеличить изображение. '+entry.alt);
+      button.append(img);
+    }else{
+      const excerpt=document.createElement('span');
+      excerpt.className='excerpt';
+      excerpt.textContent=entry.text;
+      button.append(excerpt);
+    }
   }
   function render() {
     const date=new Date(first+(page-1)*span);
@@ -97,7 +111,6 @@
     $('choose').setAttribute('aria-label',format(m,d)+'. Выбрать дату');
     $('lunar').title='Фаза Луны. '+phases[Math.round(sun.phase*8)%8];
     $('lunar').setAttribute('aria-label',$('lunar').title);
-    $('treasure').setAttribute('aria-label','Символ дня. '+fun.symbolName);
     $('numberBox').setAttribute('viewBox',d<10?'211 86 218 242':'124 86 392 242');
     draw(m+1,d,dow,sun.phase);
     set('town',city.name);$('location').setAttribute('aria-label',city.name+'. Выбрать город');
@@ -108,7 +121,7 @@
     ['yes','no'].forEach(id=>{
       $(id).innerHTML=fun[id].map(x=>'<span'+(x.length>13?' class="longTip"':'')+'>'+x+'</span>').join('');
     });
-    icon($('symbol'));
+    renderEntry();
     $('winds').querySelectorAll('b').forEach((e,i)=>e.textContent=fun.directions[i]);
     monthGrid($('mini'),m,true);
     set('today',now()===null?'1 января':'Сегодня');
@@ -158,8 +171,16 @@
       '<p class="explain">В китайском альманахе двенадцать типов дня. Они сменяют друг друга по кругу. В начале нового солнечного месяца предыдущий тип повторяется. Занятия на странице подобраны по смыслу этого цикла.</p>');
   };
   $('treasure').onclick=()=>{
-    popup('Символ дня','<div class="center"><span class="symbol" id="big"></span><p class="large">'+fun.symbolName+'</p><p class="tag">'+format(m,d)+'</p></div>');
-    icon($('big'));
+    const entry=window.calendarEntry(page);
+    if(!entry)return;
+    if(entry.image){
+      popup('Просмотр изображения','<div class="artZoom"><img id="big" alt=""></div>');
+      $('big').setAttribute('alt',entry.alt);
+      $('big').setAttribute('src',entry.image);
+    }else{
+      popup('Текст','<p id="expandedText"></p>');
+      set('expandedText',entry.text);
+    }
   };
   $('lunar').onclick=()=>{
     popup('Фаза Луны','<p class="tag">'+format(m,d)+' · '+city.name+'</p><p class="large">'+phases[Math.round(sun.phase*8)%8]+'</p><p>В полдень освещено около '+Math.round(50*(1-Math.cos(sun.phase*2*Math.PI)))+'% диска.</p>');
@@ -177,6 +198,7 @@
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||dialog.open)return;
+    if(window.scrollY>0 && ['Home','PageUp','PageDown'].includes(e.key))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(page+(e.key==='ArrowLeft'?-1:1))}
     if(e.key==='Home'){e.preventDefault();go(now()??1,true)}
     if(['PageUp','PageDown'].includes(e.key)){

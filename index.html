@@ -5,18 +5,19 @@
 <title>Китайский календарь на 2027 год</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Китайский календарь на 2027 год. Лунные месяцы, солнечные сезоны, символы и традиционные занятия дня. Восход и закат для вашего города.">
+<meta name="description" content="Китайский календарь на 2027 год. Лунные месяцы, солнечные сезоны и традиционные занятия дня. Восход и закат для вашего города.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Календарь">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="jetbrains-mono.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="sky.js"></script>
 <script defer src="art.js"></script>
-<script defer src="almanac.js?v=2"></script>
+<script defer src="almanac.js?v=4"></script>
 <script defer src="palette.js"></script>
-<script defer src="calendar.js?v=2"></script>
+<script defer src="entries.js?v=4"></script>
+<script defer src="calendar.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -111,10 +112,7 @@
           </span>
           <span class="progress"><span id="counter"></span><span id="percent"></span></span>
         </button>
-      <button class="treasure" id="treasure" title="Рассмотреть символ дня">
-        <span class="caption">Символ дня</span>
-        <span class="exhibit"><span id="symbol" class="symbol"></span></span>
-      </button>
+      <button class="treasure" id="treasure" type="button" aria-haspopup="dialog" hidden></button>
       <div class="mini" role="group" id="mini" aria-label="Календарь на месяц"></div>
       <button id="cycleInfo" class="cycleInfo" aria-haspopup="dialog" title="О характере дня">
         <span class="fact"><span class="caption">Характер дня</span><span id="officer"></span></span>
@@ -123,6 +121,9 @@
       <button class="winds" id="winds" title="Направления дня"><span>Радость<b></b></span><span>Счастье<b></b></span><span>Богатство<b></b></span></button>
     </div>
   </article>
+  <div class="pond">
+    <img src="fish.jpg" alt="Разноцветные рыбы плывут по кругу" width="640" height="640" decoding="async">
+  </div>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">
   <div class="dialogInner">
